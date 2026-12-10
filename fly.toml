@@ -1,0 +1,35 @@
+# Fly.io:  fly launch --no-deploy   (keep this file)  ->  fly volumes create data --size 1  ->  fly secrets set ...  ->  fly deploy
+app = "citizen-assist-india"     # must be unique: change it
+primary_region = "bom"           # Mumbai
+
+[build]
+
+[env]
+  NODE_ENV = "production"
+  PORT = "3000"
+  DATA_DIR = "/data"
+  SCHEMES_FILE = "/data/schemes.json"
+  APP_NAME = "Citizen Assist India"
+
+[mounts]
+  source = "data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    path = "/api/health"
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "20s"
+    method = "GET"
+
+[[vm]]
+  memory = "512mb"
+  cpu_kind = "shared"
+  cpus = 1

@@ -1,0 +1,23 @@
+# Render Blueprint: Dashboard -> New -> Blueprint -> pick your repo.
+services:
+  - type: web
+    name: citizen-assist-india
+    runtime: docker
+    plan: starter            # a persistent disk needs a paid plan; the free plan erases data on every restart
+    healthCheckPath: /api/health
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - { key: NODE_ENV, value: production }
+      - { key: APP_NAME, value: Citizen Assist India }
+      - { key: JWT_SECRET, generateValue: true }
+      - { key: FILE_KEY, generateValue: true }
+      - { key: ADMIN_KEY, generateValue: true }
+      - { key: APP_HOST, sync: false }       # your domain, e.g. citizenassist.onrender.com
+      - { key: SMTP_HOST, value: smtp.gmail.com }
+      - { key: SMTP_PORT, value: "465" }
+      - { key: SMTP_USER, sync: false }
+      - { key: SMTP_PASS, sync: false }
+      - { key: MAIL_FROM, sync: false }
